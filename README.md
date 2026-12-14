@@ -1,0 +1,1 @@
+# Kali-linux-e-explora-o-de-vulnerabilidades-

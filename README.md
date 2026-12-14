@@ -49,7 +49,7 @@ Organizei os arquivos deste projeto da seguinte forma para facilitar a visualiza
 
 * **Configuração de Rede e Reconhecimento:** ![Ambiente](imagens/virtualbox.png)`
 * **Teste FTP:** ![FTP](imagens/ftp.png)
-* **Teste DVWA:** ![DVWA](imagens/dvw.png)
+* **Teste DVWA:** ![DVWA](imagens/dvwa1.png)
 * **Teste SMB:** ![SMB](imagens/smb.png)
 
 ---

@@ -48,12 +48,10 @@ Organizei os arquivos deste projeto da seguinte forma para facilitar a visualiza
 
 ## 🖼️ Evidências dos Testes
 
-*(Espaço reservado para vincular suas imagens da pasta `/images` após fazer o upload no GitHub — basta ajustar os nomes dos arquivos abaixo)*
-
-* **Configuração de Rede e Reconhecimento:** `![Ambiente](images/ambiente.png)`
-* **Ataque de Força Bruta no FTP:** `![Teste FTP](images/teste-ftp.png)`
-* **Automação de Login no DVWA:** `![Teste DVWA](images/teste-dvwa.png)`
-* **Password Spraying no SMB:** `![Teste SMB](images/teste-smb.png)`
+* **Configuração de Rede e Reconhecimento:** ![Ambiente](imagens/virtualbox.png)`
+* **Teste FTP:** ![FTP](imagens/ftp.png)
+* **Teste DVWA:** ![DVWA](imagens/dvwa.png)
+* **Teste SMB:** ![SMB](imagens/smb.png)
 
 ---
 

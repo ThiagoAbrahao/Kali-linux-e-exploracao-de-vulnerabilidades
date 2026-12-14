@@ -54,13 +54,15 @@ Organizei os arquivos deste projeto da seguinte forma para facilitar a visualiza
 
 ---
 
-## 🛡️ Como Mitigar esses Ataques na Prática
+## 🔍 Vulnerabilidades Identificadas e Medidas de Mitigação
 
-Mais importante do que executar os ataques é saber como evitá-los. Com base no que foi observado nos testes, as principais medidas de defesa são:
+Durante os testes no laboratório, ficou claro que ataques de força bruta e *password spraying* não dependem de técnicas super complexas quando o ambiente tem brechas básicas de configuração e autenticação. Abaixo estão as principais vulnerabilidades observadas nos cenários testados e como mitigar cada uma:
 
-1. **Políticas de Senhas Fortes:** Exigir senhas longas, complexas e proibição de senhas padrão ou já conhecidas em vazamentos.
-2. **Bloqueio e Limitação de Tentativas (Rate Limiting / Account Lockout):** Configurar ferramentas como *Fail2Ban* no Linux e políticas de bloqueio temporário após poucas falhas de login para frear tanto força bruta quanto *password spraying*.
-3. **Autenticação Multifator (MFA):** Adicionar uma segunda camada de verificação impede que o invasor entre mesmo que descubra a senha.
-4. **Desativar Protocolos Inseguros e Reduzir Superfície de Exposição:** Substituir FTP puro por SFTP/FTPS, restringir o acesso ao SMB apenas às redes internas necessárias e desativar versões antigas do protocolo (como SMBv1).
-5. **Proteção em Aplicações Web:** Implementar tokens anti-CSRF, atrasos progressivos (*throttling*) após erros de senha e CAPTCHA em formulários de autenticação.
-6. **Monitoramento e Logs:** Acompanhar tentativas repetidas de falha de autenticação nos logs do sistema para identificar varreduras e ataques logo no início.
+* **Senhas fracas, padrão ou previsíveis (`123456`, `password`, `qwerty`, `msfadmin`):** Contas com credenciais simples ou repetidas em vários usuários facilitam tanto o ataque direto quanto o *password spraying*.
+  * **Mitigação:** Exigir senhas mais longas e complexas, bloquear senhas padrão/comuns e adotar MFA (autenticação multifator) sempre que possível.
+* **Ausência de bloqueio ou limitação de tentativas de login:** Serviços que aceitam centenas de tentativas seguidas sem atraso ou bloqueio deixam o ataque automatizado rodar livremente.
+  * **Mitigação:** Configurar bloqueio temporário de conta ou IP após falhas repetidas, usar *rate limiting* e implementar ferramentas como *Fail2Ban* em servidores Linux.
+* **Formulários web sem proteção contra automação (cenário DVWA):** Páginas de login sem limitação de requisições, atraso progressivo ou desafio anti-bot permitem testar combinações de usuário e senha de forma automatizada.
+  * **Mitigação:** Aplicar *rate limiting* na rota de login, adicionar atraso após erros consecutivos e usar CAPTCHA ou bloqueio temporário em caso de comportamento suspeito.
+* **Exposição de informações e serviços legados em rede/SMB:** A enumeração via SMB pode revelar usuários, grupos e detalhes do sistema que ajudam a montar ataques mais direcionados, e protocolos antigos como FTP puro ou SMBv1 trazem riscos extras.
+  * **Mitigação:** Restringir o acesso ao SMB apenas às redes e máquinas necessárias, desativar versões legadas inseguras, preferir SFTP/FTPS no lugar de FTP sem criptografia e monitorar logs de autenticação para detectar varreduras logo no início.

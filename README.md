@@ -41,7 +41,6 @@ Por fim, realizei testes no protocolo **SMB** (compartilhamento de arquivos/rede
 Organizei os arquivos deste projeto da seguinte forma para facilitar a visualização:
 
 * `README.md` — Este documento com o resumo dos testes e conclusões.
-* `/wordlists` — Listas de usuários e senhas criadas para os testes de laboratório.
 * `/images` — Capturas de tela mostrando os comandos executados no terminal, os scripts/wordlists utilizados e os resultados obtidos em cada etapa (FTP, DVWA e SMB).
 
 ---

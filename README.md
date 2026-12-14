@@ -1,1 +1,1 @@
-# Kali-linux-e-explora-o-de-vulnerabilidades-
+# Kali-linux-e-exploracao-de-vulnerabilidades-
